@@ -18,7 +18,7 @@ class DrowsyApp(App):
 
         self.layout = FloatLayout()
 
-        # 🚗 BACKGROUND (CAR INTERIOR)
+        # BACKGROUND
         self.bg = Image(
             source="assets/background.jpg",
             allow_stretch=True,
@@ -26,14 +26,14 @@ class DrowsyApp(App):
         )
         self.layout.add_widget(self.bg)
 
-        # 🌙 DARK OVERLAY (premium look)
+        # DARK OVERLAY
         with self.layout.canvas:
-            Color(0, 0, 0, 0.4)  # transparency
+            Color(0, 0, 0, 0.4)
             self.overlay = Rectangle(size=self.layout.size, pos=self.layout.pos)
 
         self.layout.bind(size=self.update_rect, pos=self.update_rect)
 
-        # 🏷️ TITLE
+        # TITLE
         self.title_label = Label(
             text="iSense Drive AI",
             pos_hint={'center_x': 0.5, 'y': 0.92},
@@ -43,34 +43,35 @@ class DrowsyApp(App):
         )
         self.layout.add_widget(self.title_label)
 
-        # 📷 CAMERA (Rear-view mirror style)
+        # CAMERA (Top Right Corner)
         self.img = Image(
-            size_hint=(0.5, 0.35),
-            pos_hint={'center_x': 0.5, 'center_y': 0.75}
+            size_hint=(0.3, 0.22),
+            pos_hint={'right': 0.97, 'top': 0.93}
         )
         self.layout.add_widget(self.img)
 
-        # 🟢 STATUS
+
+        # STATUS
         self.status_label = Label(
             text="Status: AWAKE",
             pos_hint={'x': 0.05, 'y': 0.08},
             font_size=22,
-            color=(0, 1, 0, 1)
+            color = (0, 0, 0, 0)
         )
-        self.layout.add_widget(self.status_label)
+        # self.layout.add_widget(self.status_label)
 
-        # 👁️ BLINKS
+        # BLINKS
         self.blink_label = Label(
             text="Blinks: 0",
             pos_hint={'x': 0.35, 'y': 0.08},
             font_size=22,
             color=(1, 1, 1, 1)
         )
-        self.layout.add_widget(self.blink_label)
+        # self.layout.add_widget(self.blink_label)
 
-        # ▶ START BUTTON
+        # START BUTTON
         self.start_btn = Button(
-            text="START",
+            text="ENGINE START",
             size_hint=(0.2, 0.08),
             pos_hint={'x': 0.7, 'y': 0.05},
             background_color=(0, 0.7, 0, 1)
@@ -78,9 +79,9 @@ class DrowsyApp(App):
         self.start_btn.bind(on_press=self.start_camera)
         self.layout.add_widget(self.start_btn)
 
-        # ⛔ STOP BUTTON
+        # STOP BUTTON
         self.stop_btn = Button(
-            text="STOP",
+            text="ENGINE STOP",
             size_hint=(0.2, 0.08),
             pos_hint={'x': 0.7, 'y': 0.15},
             background_color=(1, 0, 0, 1)
@@ -108,20 +109,20 @@ class DrowsyApp(App):
 
         frame = cv2.flip(frame, 1)
 
-        # 🔥 PROCESS FRAME
+        # PROCESS FRAME
         frame, status, blinks = process_frame(frame)
 
-        # 🔄 UPDATE TEXT
+        # UPDATE TEXT
         self.status_label.text = f"Status: {status}"
         self.blink_label.text = f"Blinks: {blinks}"
 
-        # 🎨 COLOR CHANGE
+        # COLOR CHANGE
         if status == "DROWSY":
             self.status_label.color = (1, 0, 0, 1)
         else:
             self.status_label.color = (0, 1, 0, 1)
 
-        # 🎥 FRAME TO TEXTURE
+        # FRAME TO TEXTURE
         buf = cv2.flip(frame, 0).tobytes()
         texture = Texture.create(
             size=(frame.shape[1], frame.shape[0]),
